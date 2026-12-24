@@ -28,7 +28,7 @@ confirm() {
 
 # SSH configuration
 
-info "Configuring SSH\n"
+info "Configuring SSH"
 
 if confirm "Start SSH agent?"; then
   info "Starting SSH agent..."
@@ -39,7 +39,8 @@ if [ -f "$SSH_KEY" ]; then
   info "Found SSH key at $SSH_KEY"
 elif confirm "No SSH key found at $SSH_KEY, generate key pair?"; then
   info "Generating keypair..."
-  ssh-keygen -t ed25519 -c -f $SSH_KEY 
+  ssh-keygen -t ed25519 -f $SSH_KEY
+  ssh-keygen -c -f $SSH_KEY
 else
   info "Skipping SSH key generation."
 fi
@@ -50,9 +51,9 @@ if [ -f "$SSH_KEY" ]; then
     ssh-add $SSH_KEY
 
     if confirm "Display public key?"; then
-      echo -e "$SSH_KEY.pub :\n"
+      echo "$SSH_KEY.pub :"
       cat $SSH_KEY.pub
-      read -n 1 -s -r -p "\nAdd public key to github SSH keys, then press any key."
+      read -n 1 -s -r -p "Add public key to github SSH keys, then press any key."
     fi
 
   fi
@@ -62,7 +63,11 @@ fi
 
 # Git setup
 
-info "\nGit setup"
+info "Git setup"
+
+if confirm "Install git?"; then
+  sudo dnf install git
+fi
 
 if confirm "Configure git?"; then
   read -rp "Git name: " git_name
@@ -76,7 +81,7 @@ fi
 
 # Cloning Fez repository
 
-info "\nFez repository"
+info "Fez repository"
 
 if confirm "Clone Fez repository?"; then
   info "Git clone..."
@@ -90,7 +95,7 @@ fi
 
 # Fez install script
 
-info "\nFez install script"
+info "Fez install script"
 
 if confirm "Run Fez install script?"; then
   info "Installing Fez"
@@ -101,4 +106,4 @@ else
   info "Skipping install..."
 fi
 
-info "\nDone!"
+info "Done!"
