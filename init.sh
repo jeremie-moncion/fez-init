@@ -32,6 +32,7 @@ info "Configuring SSH"
 
 if confirm "Start SSH agent?"; then
   info "Starting SSH agent..."
+  echo
   eval "$(ssh-agent -s)"
 fi
 
@@ -39,7 +40,9 @@ if [ -f "$SSH_KEY" ]; then
   info "Found SSH key at $SSH_KEY"
 elif confirm "No SSH key found at $SSH_KEY, generate key pair?"; then
   info "Generating keypair..."
+  echo
   ssh-keygen -t ed25519 -f $SSH_KEY
+  echo
   ssh-keygen -c -f $SSH_KEY
 else
   info "Skipping SSH key generation."
@@ -48,9 +51,11 @@ fi
 if [ -f "$SSH_KEY" ]; then
   if confirm "Add SSH key to keychain?"; then
     info "Adding SSH key..."
+    echo
     ssh-add $SSH_KEY
 
     if confirm "Display public key?"; then
+      echo
       echo "$SSH_KEY.pub :"
       cat $SSH_KEY.pub
       read -n 1 -s -r -p "Add public key to github SSH keys, then press any key."
@@ -63,6 +68,7 @@ fi
 
 # Git setup
 
+echo
 info "Git setup"
 
 if confirm "Install git?"; then
@@ -70,6 +76,7 @@ if confirm "Install git?"; then
 fi
 
 if confirm "Configure git?"; then
+  echo
   read -rp "Git name: " git_name
   read -rp "Git email: " git_email
 
@@ -98,7 +105,7 @@ fi
 info "Fez install script"
 
 if confirm "Run Fez install script?"; then
-  info "Installing Fez"
+  info "Running Fez install script..."
   
   $HOME/git/fez/install.sh
 
@@ -107,3 +114,4 @@ else
 fi
 
 info "Done!"
+echo
